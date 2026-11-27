@@ -1,0 +1,13 @@
+09:15:55.488 $ docker compose kill web-a
+ Container lab14ha-web-a-1 Killed 
+09:16:06.756 $ docker compose kill web-b
+ Container lab14ha-web-b-1 Killed 
+$ docker compose ps web-a web-b web-c
+web-a exited Exited (137) 15 seconds ago
+web-b exited Exited (137) 4 seconds ago
+web-c running Up 47 seconds
+$ docker compose logs lb | grep -E "is DOWN|is UP"
+Server web/web-a is DOWN, reason: Layer4 timeout, check duration: 1002ms. 2 active and 0 backup servers left. 
+Server web/web-a is DOWN, reason: Layer4 timeout, check duration: 1002ms. 2 active and 0 backup servers left. 
+Server web/web-b is DOWN, reason: Layer4 timeout, check duration: 1002ms. 1 active and 0 backup servers left. 
+Server web/web-b is DOWN, reason: Layer4 timeout, check duration: 1002ms. 1 active and 0 backup servers left. 

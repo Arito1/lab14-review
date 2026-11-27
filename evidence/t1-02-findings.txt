@@ -1,0 +1,52 @@
+### F1 — the database is reachable from outside the compose network
+$ docker compose ps db-primary --format "{{.Name}} {{.Ports}}"
+lab14ha-db-primary-1 0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+$ docker compose config | grep -B2 -A4 "published"
+    ports:
+      - mode: ingress
+        target: 5432
+        published: "5432"
+        protocol: tcp
+  db-replica:
+--
+    ports:
+      - mode: ingress
+        target: 8080
+        published: "8080"
+        protocol: tcp
+  web-a:
+$ docker run --rm postgres:17 psql "host=host.docker.internal port=5432 dbname=app user=postgres password=<from git>" -c "select current_user, inet_server_addr()"
+connected as postgres (superuser=true) from outside the compose network
+
+### F2 — a password in plain text in a container environment
+$ docker inspect $(docker compose ps -q) --format "{{.Name}} {{json .Config.Env}}" | grep PASSWORD
+/lab14ha-web-b-1 ["DB_PASSWORD=476e33…(32 hex chars)
+
+### F3 — web-b runs as root
+$ docker compose exec web-b id ; docker compose exec web-a id
+uid=0(root) gid=0(root) groups=0(root)
+uid=10001(app) gid=10001(app) groups=10001(app)
+$ docker compose config | grep -B1 "user: root"
+  web-b:
+    user: root
+
+### F4 — secrets committed to git
+$ git log --all --oneline -- .env secrets/
+914b9c1 working config
+$ git ls-files secrets .env
+secrets/app_db_password.txt
+secrets/postgres_password.txt
+secrets/replicator_password.txt
+$ git show HEAD:secrets/app_db_password.txt | cut -c1-6
+476e33
+(…the full value is readable by anyone with the repo)
+
+### F5 — .env holds the app password in plain text, and compose interpolates it
+$ ls -l .env ; cut -c1-22 .env
+-rw-r--r-- 49 .env
+APP_DB_PASSWORD=476e33
+
+### F6 — a forgotten override file is merged silently
+$ docker compose config --format json | python -c "...which services differ from compose.yaml alone"
+with override:    db-primary ports=[{'mode': 'ingress', 'target': 5432, 'published': '5432', 'protocol': 'tcp'}]  web-b user=root
+compose.yaml only: db-primary ports=None  web-b user=None

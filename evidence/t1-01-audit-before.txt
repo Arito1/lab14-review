@@ -1,0 +1,13 @@
+$ ./audit.sh   # BEFORE the fix
+FAIL  db-primary publishes no port (got: {"5432/tcp":[{"HostIp":"","HostPort":"5432"}]})
+PASS  db-replica publishes no port
+FAIL  no PASSWORD= in any container's environment (got: 1)
+PASS  web-a does not run as root (uid=10001)
+FAIL  web-b does not run as root (uid=0) (got: root)
+PASS  writer does not run as root (uid=10001)
+FAIL  no secrets/ or .env tracked by git (got: 3)
+FAIL  .env and secrets/ never in git history (got: 1)
+PASS  .gitignore covers secrets/ backups/ .env
+FAIL  no .env file with a password (got: 1)
+FAIL  no compose.override.yaml (got: present)
+exit code: 1

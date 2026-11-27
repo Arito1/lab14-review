@@ -1,0 +1,11 @@
+$ echo "APP_DB_PASSWORD=$(cat secrets/app_db_password.txt)" > .env
+$ git init -b main && git add -A && git add -f secrets/ && git commit -m "working config"
+warning: in the working copy of 'secrets/app_db_password.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'secrets/postgres_password.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'secrets/replicator_password.txt', CRLF will be replaced by LF the next time Git touches it
+914b9c1 working config
+$ docker compose up -d
+ Container lab14ha-db-primary-1 Starting 
+ Container lab14ha-web-b-1 Starting 
+ Container lab14ha-db-primary-1 Started 
+ Container lab14ha-web-b-1 Started 

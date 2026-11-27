@@ -1,0 +1,42 @@
+09:10:42.712 HTTP 200 Narxoz Shop zone=a db=ok rows=532 db_host=db-primary checked 09:10:42.927
+09:10:43.659 HTTP 200 Narxoz Shop zone=b db=ok rows=536 db_host=db-primary checked 09:10:43.885
+09:10:44.630 HTTP 200 Narxoz Shop zone=a db=ok rows=540 db_host=db-primary checked 09:10:44.768
+09:10:45.596 HTTP 200 Narxoz Shop zone=b db=ok rows=545 db_host=db-primary checked 09:10:45.717
+09:10:46.465 HTTP 200 Narxoz Shop zone=a db=DOWN db_host=db-primary err='connection failed: connection to server at "172.20.0.3", port 5432 failed: Conne' checked 09:10:46.584
+09:10:47.428 HTTP 000 FAIL
+09:10:50.399 HTTP 000 FAIL
+09:10:53.315 HTTP 200 Narxoz Shop zone=a db=ok rows=548 db_host=db-primary checked 09:10:53.474
+09:10:54.207 HTTP 200 Narxoz Shop zone=a db=ok rows=548 db_host=db-primary checked 09:10:54.382
+09:10:55.263 HTTP 200 Narxoz Shop zone=a db=ok rows=548 db_host=db-primary checked 09:10:55.417
+09:10:56.219 HTTP 200 Narxoz Shop zone=b db=ok rows=548 db_host=db-primary checked 09:10:56.372
+09:10:57.123 HTTP 200 Narxoz Shop zone=a db=ok rows=548 db_host=db-primary checked 09:10:57.275
+09:10:58.088 HTTP 200 Narxoz Shop zone=b db=ok rows=553 db_host=db-primary checked 09:10:58.215
+09:10:59.016 HTTP 200 Narxoz Shop zone=a db=ok rows=557 db_host=db-primary checked 09:10:59.162
+09:10:59.908 HTTP 200 Narxoz Shop zone=b db=ok rows=561 db_host=db-primary checked 09:11:00.034
+09:11:00.818 HTTP 200 Narxoz Shop zone=a db=ok rows=566 db_host=db-primary checked 09:11:00.949
+09:11:01.691 HTTP 200 Narxoz Shop zone=b db=ok rows=570 db_host=db-primary checked 09:11:01.827
+09:11:02.574 HTTP 200 Narxoz Shop zone=a db=ok rows=574 db_host=db-primary checked 09:11:02.691
+09:11:03.477 HTTP 200 Narxoz Shop zone=b db=ok rows=579 db_host=db-primary checked 09:11:03.615
+09:11:04.413 HTTP 200 Narxoz Shop zone=a db=ok rows=583 db_host=db-primary checked 09:11:04.595
+09:11:05.424 HTTP 200 Narxoz Shop zone=b db=ok rows=588 db_host=db-primary checked 09:11:05.560
+09:11:06.274 HTTP 200 Narxoz Shop zone=a db=ok rows=592 db_host=db-primary checked 09:11:06.404
+09:11:07.137 HTTP 200 Narxoz Shop zone=b db=ok rows=596 db_host=db-primary checked 09:11:07.256
+09:11:07.976 HTTP 200 Narxoz Shop zone=a db=ok rows=600 db_host=db-primary checked 09:11:08.091
+09:11:08.806 HTTP 200 Narxoz Shop zone=b db=ok rows=604 db_host=db-primary checked 09:11:08.924
+09:11:09.640 HTTP 200 Narxoz Shop zone=a db=ok rows=608 db_host=db-primary checked 09:11:09.763
+09:11:10.541 HTTP 200 Narxoz Shop zone=b db=ok rows=613 db_host=db-primary checked 09:11:10.694
+09:11:11.394 HTTP 200 Narxoz Shop zone=a db=ok rows=617 db_host=db-primary checked 09:11:11.499
+09:11:12.242 HTTP 200 Narxoz Shop zone=b db=ok rows=621 db_host=db-primary checked 09:11:12.383
+09:11:13.108 HTTP 200 Narxoz Shop zone=a db=ok rows=625 db_host=db-primary checked 09:11:13.229
+09:11:13.978 HTTP 200 Narxoz Shop zone=b db=ok rows=630 db_host=db-primary checked 09:11:14.164
+09:11:14.923 HTTP 200 Narxoz Shop zone=a db=ok rows=634 db_host=db-primary checked 09:11:15.043
+09:11:15.754 HTTP 200 Narxoz Shop zone=b db=ok rows=638 db_host=db-primary checked 09:11:15.851
+09:11:16.584 HTTP 200 Narxoz Shop zone=a db=ok rows=642 db_host=db-primary checked 09:11:16.709
+09:11:17.430 HTTP 200 Narxoz Shop zone=b db=ok rows=646 db_host=db-primary checked 09:11:17.553
+09:11:18.244 HTTP 200 Narxoz Shop zone=a db=ok rows=650 db_host=db-primary checked 09:11:18.345
+09:11:19.088 HTTP 200 Narxoz Shop zone=b db=ok rows=654 db_host=db-primary checked 09:11:19.212
+09:11:19.953 HTTP 200 Narxoz Shop zone=a db=ok rows=658 db_host=db-primary checked 09:11:20.110
+09:11:20.800 HTTP 200 Narxoz Shop zone=b db=ok rows=663 db_host=db-primary checked 09:11:20.974
+09:11:21.762 HTTP 200 Narxoz Shop zone=a db=ok rows=667 db_host=db-primary checked 09:11:21.875
+09:11:22.593 HTTP 200 Narxoz Shop zone=b db=ok rows=671 db_host=db-primary checked 09:11:22.702
+---- watch.sh summary: requests=41 ok=38 http_fail=2 db_down=1 first_bad=09:10:46.465 last_bad=09:10:50.399

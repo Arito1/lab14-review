@@ -1,0 +1,8 @@
+09:41:08.955 watching db-replica (standby: db-primary)
+09:41:18.482 primary check failed (1/3)
+09:41:21.343 primary check failed (2/3)
+09:41:24.167 primary check failed (3/3)
+09:41:25.098 fenced: db-replica stopped
+09:41:30.156 promoted: db-primary in_recovery=f
+09:41:31.227 repointed: config/db_host = db-primary
+09:41:31.528 first db=ok page: Narxoz Shop zone=b db=ok rows=452 db_host=db-primary checked 09:41:31.

@@ -1,0 +1,15 @@
+$ docker compose up -d && docker compose restart lb
+ Container lab14ha-lb-1 Running 
+ Container lab14ha-web-c-1 Creating 
+ Container lab14ha-web-c-1 Created 
+ Container lab14ha-web-c-1 Starting 
+ Container lab14ha-web-c-1 Started 
+ Container lab14ha-lb-1 Started 
+$ ./watch.sh (6 s): round robin over three zones
+09:15:30.975 HTTP 200 Narxoz Shop zone=a db=ok rows=1648 db_host=db-primary chec
+09:15:31.812 HTTP 200 Narxoz Shop zone=b db=ok rows=1652 db_host=db-primary chec
+09:15:32.619 HTTP 200 Narxoz Shop zone=c db=ok rows=1656 db_host=db-primary chec
+09:15:33.402 HTTP 200 Narxoz Shop zone=a db=ok rows=1660 db_host=db-primary chec
+09:15:34.261 HTTP 200 Narxoz Shop zone=b db=ok rows=1664 db_host=db-primary chec
+09:15:35.126 HTTP 200 Narxoz Shop zone=c db=ok rows=1668 db_host=db-primary chec
+---- watch.sh summary: requests=6 ok=6 http_fail=0 db_down=0 first_bad=- last_ba

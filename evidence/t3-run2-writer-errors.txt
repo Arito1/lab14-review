@@ -1,0 +1,4 @@
+09:20:56.680 write FAILED: consuming input failed: server closed the connection unexpectedly
+09:21:01.709 write FAILED: [Errno -5] No address associated with hostname
+09:21:06.562 write FAILED: [Errno -2] Name or service not known
+09:21:07.586 connected to db-replica

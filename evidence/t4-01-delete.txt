@@ -1,0 +1,4 @@
+$ docker compose exec -T db-primary psql -U postgres -d app -c "SELECT count(*), max(id) FROM notes; DELETE FROM notes; SELECT now()"
+rows before: 3030, max id: 3030
+DELETE 3030
+DELETE committed at 09:32:40.247 UTC

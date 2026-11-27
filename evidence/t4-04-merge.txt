@@ -1,0 +1,8 @@
+$ # merge step, finished by hand after the restore.sh bug (renamed DB kept ALLOW_CONNECTIONS false)
+09:34:21.781 $ ALTER DATABASE app_broken_093259 ALLOW_CONNECTIONS true
+09:34:23.047 rows in app_broken_093259 (written after the DELETE): 98, ids 3031..3128, 09:32:40..09:33:00
+09:34:24.372 $ psql -d app_broken_093259 -c 'COPY notes TO STDOUT' | psql -d app -c 'COPY notes FROM STDIN'
+09:34:25.747 app now: 3228 rows, max id 4525
+--- which ids are missing for good (written between the last dump and the DELETE):
+missing ids: 2721..3030 = 310 rows
+rows with id <= 3030 now: 2720

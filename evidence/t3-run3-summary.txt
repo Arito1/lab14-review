@@ -1,0 +1,45 @@
+### failover drill, run 3 — ./failover.sh and ./watch.sh running, then:
+09:40:03.765 $ docker compose kill db-primary
+
+### ./failover.sh output
+09:39:57.810 watching db-primary (standby: db-replica)
+09:40:07.249 primary check failed (1/3)
+09:40:10.201 primary check failed (2/3)
+09:40:13.135 primary check failed (3/3)
+09:40:14.206 fenced: db-primary stopped
+09:40:18.677 promoted: db-replica in_recovery=f
+09:40:19.951 repointed: config/db_host = db-replica
+09:40:20.335 first db=ok page: Narxoz Shop zone=a db=ok rows=187 db_host=db-replica checked 09:40:20.
+
+### ./watch.sh (what users saw)
+09:39:57.787 HTTP 200 Narxoz Shop zone=c db=ok rows=155 db_host=db-primary checked 09:39:57.901
+09:39:58.660 HTTP 200 Narxoz Shop zone=a db=ok rows=160 db_host=db-primary checked 09:39:58.780
+09:39:59.512 HTTP 200 Narxoz Shop zone=b db=ok rows=164 db_host=db-primary checked 09:39:59.651
+09:40:00.361 HTTP 200 Narxoz Shop zone=c db=ok rows=168 db_host=db-primary checked 09:40:00.489
+09:40:01.236 HTTP 200 Narxoz Shop zone=a db=ok rows=172 db_host=db-primary checked 09:40:01.379
+09:40:02.100 HTTP 200 Narxoz Shop zone=b db=ok rows=176 db_host=db-primary checked 09:40:02.199
+09:40:02.884 HTTP 200 Narxoz Shop zone=c db=ok rows=180 db_host=db-primary checked 09:40:02.969
+09:40:03.642 HTTP 200 Narxoz Shop zone=a db=ok rows=183 db_host=db-primary checked 09:40:03.731
+09:40:04.517 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:40:04.647
+09:40:06.893 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:40:07.052
+09:40:09.288 HTTP 200 Narxoz Shop zone=a db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:40:09.409
+09:40:11.635 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:40:11.746
+09:40:13.983 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:40:14.116
+09:40:16.334 HTTP 200 Narxoz Shop zone=a db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:40:16.448
+09:40:18.673 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:40:18.825
+09:40:21.064 HTTP 200 Narxoz Shop zone=b db=ok rows=191 db_host=db-replica checked 09:40:21.199
+09:40:22.000 HTTP 200 Narxoz Shop zone=c db=ok rows=195 db_host=db-replica checked 09:40:22.136
+09:40:22.897 HTTP 200 Narxoz Shop zone=a db=ok rows=200 db_host=db-replica checked 09:40:23.087
+09:40:23.802 HTTP 200 Narxoz Shop zone=b db=ok rows=204 db_host=db-replica checked 09:40:23.910
+09:40:24.656 HTTP 200 Narxoz Shop zone=c db=ok rows=208 db_host=db-replica checked 09:40:24.790
+09:40:25.597 HTTP 200 Narxoz Shop zone=a db=ok rows=213 db_host=db-replica checked 09:40:25.774
+09:40:26.543 HTTP 200 Narxoz Shop zone=b db=ok rows=216 db_host=db-replica checked 09:40:26.654
+09:40:27.432 HTTP 200 Narxoz Shop zone=c db=ok rows=221 db_host=db-replica checked 09:40:27.541
+---- watch.sh summary: requests=23 ok=16 http_fail=0 db_down=7 first_bad=09:40:04.517 last_bad=09:40:18.673
+
+### ./rpo.sh
+$ ./rpo.sh 15m   # everything the writer reported since the reset at 09:39 (covers runs 3 and 4)
+new primary: db-primary
+writer reported written (last 15m): 741  (ids 1..794)
+rows in new primary: 745
+reported but missing (RPO, rows): 0

@@ -1,0 +1,4 @@
+09:16:52.252 $ docker compose kill lb     # the one component with no copy
+ Container lab14ha-lb-1 Killed 
+09:16:58.782 $ docker compose start lb
+ Container lab14ha-lb-1 Started 

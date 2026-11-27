@@ -1,0 +1,6 @@
+09:32:53.255 restore backups/app-20261127T093135Z.dump into app_restored on db-primary
+NOTICE:  database "app_restored" does not exist, skipping
+09:32:56.072 app_restored: 2720 rows, max id 2720
+09:32:59.575 app_restored: notes_id_seq -> 4115 (broken db was at 3115)
+09:33:02.129 swapped: app -> app_broken_093259, app_restored -> app (users see the data again)
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "app_broken_093259" is not currently accepting connections

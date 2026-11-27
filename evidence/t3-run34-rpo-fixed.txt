@@ -1,0 +1,5 @@
+$ ./rpo.sh 15m   # everything the writer reported since the reset at 09:39 (covers runs 3 and 4)
+new primary: db-primary
+writer reported written (last 15m): 741  (ids 1..794)
+rows in new primary: 745
+reported but missing (RPO, rows): 0

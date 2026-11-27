@@ -1,0 +1,14 @@
+$ docker compose logs --no-log-prefix backup | grep -E "backup |pruned"
+09:22:07 backup FAILED from db-primary
+09:23:34 backup app-20261127T092334Z.dump from db-primary: 7486 bytes, 1 table(s)
+09:25:34 backup app-20261127T092534Z.dump from db-primary: 14269 bytes, 1 table(s)
+09:27:35 backup app-20261127T092735Z.dump from db-primary: 21104 bytes, 1 table(s)
+09:29:35 backup app-20261127T092935Z.dump from db-primary: 27903 bytes, 1 table(s)
+09:31:35 backup app-20261127T093135Z.dump from db-primary: 34667 bytes, 1 table(s)
+09:33:36 backup app-20261127T093335Z.dump from db-primary: 36598 bytes, 1 table(s)
+09:33:36 pruned app-20261127T092334Z.dump
+09:36:49 backup app-20261127T093649Z.dump from db-primary: 37654 bytes, 1 table(s)
+09:36:49 pruned app-20261127T092534Z.dump
+
+$ # gaps > 1.5 s between two writer lines (it writes every 0.2 s)
+gap 09:34:56.267 -> 09:36:09.337 73.07s

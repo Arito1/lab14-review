@@ -1,0 +1,29 @@
+$ rm -rf .git            # the history holds the old passwords: never push it
+$ git init -b main       # lab14-review, .gitignore already has secrets/ backups/ .env
+A  .gitattributes
+A  .gitignore
+A  app/Dockerfile
+A  app/requirements.txt
+A  app/web.py
+A  app/writer.py
+A  audit.sh
+A  compose.yaml
+A  config/db_host
+A  db/primary-init.sh
+A  db/replica-start.sh
+A  evidence/t1-00-legacy-applied.txt
+A  evidence/t1-01-audit-before.txt
+A  evidence/t1-02-findings.txt
+A  evidence/t1-03-watch-during-recreate.txt
+A  evidence/t1-04-fix-override.txt
+A  evidence/t1-05-watch-during-rotation.txt
+A  evidence/t1-06-rotation.txt
+A  evidence/t1-07-writer-old-password.txt
+A  evidence/t1-08-rotate-all.txt
+AM evidence/t1-09-new-repo.txt
+A  haproxy.cfg
+A  rotate.sh
+A  setup.sh
+A  watch.sh
+$ git status --short --ignored | grep "!!"
+!! secrets/

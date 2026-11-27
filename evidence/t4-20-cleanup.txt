@@ -1,0 +1,14 @@
+$ docker compose exec db-primary psql -U postgres -c "\l"   # databases before the clean-up
+app
+app_broken_093259
+app_broken_093635
+$ DROP DATABASE app_broken_093259
+DROP DATABASE
+$ DROP DATABASE app_broken_093635
+DROP DATABASE
+$ databases after:
+app
+$ the replica follows (physical replication):
+app
+replica rows: 3460
+09:38:30.882 HTTP 200 Narxoz Shop zone=a db=ok rows=3464 db_host=db-primary checked 09:38:31.077

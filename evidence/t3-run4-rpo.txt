@@ -1,0 +1,9 @@
+# NOTE: this first rpo.sh output for run 4 was wrong: rpo.sh sorted with "sort -n" but comm needs lexical order.
+# Fixed rpo.sh, recomputed: see t3-run34-rpo-fixed.txt -> reported but missing (RPO, rows): 0
+
+new primary: db-primary
+writer reported written (last 2m): 424  (ids 80..556)
+rows in new primary: 507
+reported but missing (RPO, rows): 10
+missing ids: 80 81 82 83 84 85 86 87 88 89 
+replication: streaming async

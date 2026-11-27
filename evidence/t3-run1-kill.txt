@@ -1,0 +1,1 @@
+09:18:37.730 $ docker compose kill db-primary

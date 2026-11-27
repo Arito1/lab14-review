@@ -1,0 +1,14 @@
+rows before: 3466, max id: 4763
+DELETE 3466
+DELETE committed at 09:36:28.940 UTC
+
+### ./restore.sh (fixed)
+09:36:29.612 restore backups/app-20261127T093335Z.dump into app_restored on db-primary
+09:36:32.209 app_restored: 2884 rows, max id 4279
+09:36:35.439 app_restored: notes_id_seq -> 5787 (broken db was at 4787)
+09:36:38.845 swapped: app -> app_broken_093635, app_restored -> app (users see the data again)
+09:36:41.117 merged back 35 row(s) written after the DELETE (from app_broken_093635)
+09:36:41.235 app now: 2937 rows, max id 5805
+
+### ./watch.sh summary
+---- watch.sh summary: requests=43 ok=42 http_fail=0 db_down=1 first_bad=09:36:36.929 last_bad=09:36:36.929

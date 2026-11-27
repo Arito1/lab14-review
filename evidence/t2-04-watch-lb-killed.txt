@@ -1,0 +1,12 @@
+09:16:48.263 HTTP 200 Narxoz Shop zone=c db=ok rows=2020 db_host=db-primary checked 09:16:48.395
+09:16:49.253 HTTP 200 Narxoz Shop zone=b db=ok rows=2027 db_host=db-primary checked 09:16:49.768
+09:16:50.585 HTTP 200 Narxoz Shop zone=a db=ok rows=2031 db_host=db-primary checked 09:16:50.738
+09:16:51.656 HTTP 200 Narxoz Shop zone=c db=ok rows=2037 db_host=db-primary checked 09:16:51.845
+09:16:52.651 HTTP 200 Narxoz Shop zone=b db=ok rows=2041 db_host=db-primary checked 09:16:52.806
+09:16:53.578 HTTP 000 FAIL
+09:16:54.428 HTTP 000 FAIL
+09:16:57.292 HTTP 000 FAIL
+09:17:00.281 HTTP 200 Narxoz Shop zone=a db=ok rows=2078 db_host=db-primary checked 09:17:00.395
+09:17:01.157 HTTP 200 Narxoz Shop zone=b db=ok rows=2082 db_host=db-primary checked 09:17:01.298
+09:17:02.121 HTTP 200 Narxoz Shop zone=c db=ok rows=2087 db_host=db-primary checked 09:17:02.273
+---- watch.sh summary: requests=11 ok=8 http_fail=3 db_down=0 first_bad=09:16:53.578 last_bad=09:16:57.292

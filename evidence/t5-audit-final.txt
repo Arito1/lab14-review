@@ -1,0 +1,30 @@
+$ ./audit.sh   # final state (3 zones, unified DB start, backup service)
+PASS  db-primary publishes no port
+PASS  db-replica publishes no port
+PASS  no PASSWORD= in any container's environment
+PASS  web-a does not run as root (uid=10001)
+PASS  web-b does not run as root (uid=10001)
+PASS  web-c does not run as root (uid=10001)
+PASS  writer does not run as root (uid=10001)
+PASS  no secrets/ or .env tracked by git
+PASS  .env and secrets/ never in git history
+PASS  .gitignore covers secrets/ backups/ .env
+PASS  no .env file with a password
+PASS  no compose.override.yaml
+exit code: 0
+
+$ docker compose ps --format "{{.Service}} {{.State}} {{.Ports}}"
+backup running 5432/tcp
+db-primary running 5432/tcp
+db-replica running 5432/tcp
+lb running 0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+web-a running 8000/tcp
+web-b running 8000/tcp
+web-c running 8000/tcp
+writer running 8000/tcp
+
+$ git status --short --ignored | grep "!!"
+!! backups/
+!! secrets/
+$ git ls-files | grep -cE "secrets/|\.env|backups/"
+0

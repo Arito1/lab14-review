@@ -1,0 +1,1 @@
+09:41:14.946 $ docker compose kill db-replica   # the current primary

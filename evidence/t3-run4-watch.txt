@@ -1,0 +1,21 @@
+09:41:08.951 HTTP 200 Narxoz Shop zone=a db=ok rows=420 db_host=db-replica checked 09:41:09.063
+09:41:09.743 HTTP 200 Narxoz Shop zone=b db=ok rows=424 db_host=db-replica checked 09:41:09.858
+09:41:10.573 HTTP 200 Narxoz Shop zone=c db=ok rows=428 db_host=db-replica checked 09:41:10.674
+09:41:11.423 HTTP 200 Narxoz Shop zone=a db=ok rows=432 db_host=db-replica checked 09:41:11.535
+09:41:12.232 HTTP 200 Narxoz Shop zone=b db=ok rows=436 db_host=db-replica checked 09:41:12.360
+09:41:13.090 HTTP 200 Narxoz Shop zone=c db=ok rows=440 db_host=db-replica checked 09:41:13.220
+09:41:14.039 HTTP 200 Narxoz Shop zone=a db=ok rows=445 db_host=db-replica checked 09:41:14.146
+09:41:14.858 HTTP 200 Narxoz Shop zone=b db=ok rows=449 db_host=db-replica checked 09:41:14.966
+09:41:15.681 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:41:15.805
+09:41:18.012 HTTP 200 Narxoz Shop zone=a db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:41:18.114
+09:41:20.319 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:41:20.439
+09:41:22.657 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:41:22.765
+09:41:24.962 HTTP 200 Narxoz Shop zone=a db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:41:25.097
+09:41:27.357 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:41:27.468
+09:41:29.707 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:41:29.840
+09:41:32.157 HTTP 200 Narxoz Shop zone=c db=ok rows=456 db_host=db-primary checked 09:41:32.321
+09:41:33.113 HTTP 200 Narxoz Shop zone=a db=ok rows=460 db_host=db-primary checked 09:41:33.251
+09:41:34.020 HTTP 200 Narxoz Shop zone=b db=ok rows=465 db_host=db-primary checked 09:41:34.167
+09:41:34.923 HTTP 200 Narxoz Shop zone=c db=ok rows=469 db_host=db-primary checked 09:41:35.054
+09:41:35.867 HTTP 200 Narxoz Shop zone=a db=ok rows=473 db_host=db-primary checked 09:41:35.993
+---- watch.sh summary: requests=20 ok=13 http_fail=0 db_down=7 first_bad=09:41:15.681 last_bad=09:41:29.707

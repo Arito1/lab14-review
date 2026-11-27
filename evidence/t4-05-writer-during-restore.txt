@@ -1,0 +1,2 @@
+09:33:00.803 write FAILED: terminating connection due to administrator command
+09:33:01.829 connected to db-primary

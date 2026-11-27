@@ -1,0 +1,4 @@
+new primary: db-replica
+writer reported written (last 2m): 253  (ids 1..267)
+rows in new primary: 258
+reported but missing (RPO, rows): 0

@@ -1,0 +1,38 @@
+$ docker compose up -d writer   # REREAD_PASSWORD=1
+ Container lab14ha-writer-1 Started 
+writer-1  | 09:13:15.668 writer started, password read once at start-up (reread_on_reconnect=True)
+writer-1  | 09:13:15.710 connected to db-primary
+$ ./rotate.sh postgres
+09:13:19.638 ALTER ROLE postgres on db-primary
+09:13:20.663 rewrite secrets/postgres_password.txt in place
+09:13:20.811 postgres rotated
+$ ./rotate.sh replicator
+09:13:21.329 ALTER ROLE replicator on db-primary
+09:13:22.333 rewrite secrets/replicator_password.txt in place
+09:13:23.565 new primary_conninfo on db-replica + reload
+ pg_reload_conf 
+----------------
+ t
+(1 row)
+
+09:13:24.548 replicator rotated
+$ docker compose exec db-primary psql -U postgres -c "select application_name,state,sync_state,reply_time from pg_stat_replication"
+ application_name |   state   | sync_state |          reply_time           
+------------------+-----------+------------+-------------------------------
+ walreceiver      | streaming | async      | 2026-11-27 09:13:28.243496+00
+(1 row)
+
+--- does the writer survive the NEXT app rotation + a dropped connection?
+$ ./rotate.sh app && pg_terminate_backend(writer)
+09:13:28.858 ALTER ROLE app on db-primary
+09:13:29.957 rewrite secrets/app_db_password.txt in place
+09:13:30.165 app rotated
+1
+writer-1  | 09:13:30.943 write FAILED: terminating connection due to administrator command
+writer-1  | 09:13:31.971 connected to db-primary
+writer-1  | 09:13:35.533 wrote id=1119
+--- the leaked (git) passwords no longer work (checked over the compose network, not via localhost=trust):
+app + password from git    : password authentication failed for user "app"
+app + current secret file  : login OK
+postgres + password from git    : password authentication failed for user "postgres"
+postgres + current secret file  : login OK

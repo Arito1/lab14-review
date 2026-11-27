@@ -1,0 +1,23 @@
+### Task 4 run 1 — the DELETE
+$ docker compose exec -T db-primary psql -U postgres -d app -c "SELECT count(*), max(id) FROM notes; DELETE FROM notes; SELECT now()"
+rows before: 3030, max id: 3030
+DELETE 3030
+DELETE committed at 09:32:40.247 UTC
+
+### restore.sh
+09:32:53.255 restore backups/app-20261127T093135Z.dump into app_restored on db-primary
+NOTICE:  database "app_restored" does not exist, skipping
+09:32:56.072 app_restored: 2720 rows, max id 2720
+09:32:59.575 app_restored: notes_id_seq -> 4115 (broken db was at 3115)
+09:33:02.129 swapped: app -> app_broken_093259, app_restored -> app (users see the data again)
+psql: error: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: FATAL:  database "app_broken_093259" is not currently accepting connections
+
+### finished by hand + rows lost
+$ # merge step, finished by hand after the restore.sh bug (renamed DB kept ALLOW_CONNECTIONS false)
+09:34:21.781 $ ALTER DATABASE app_broken_093259 ALLOW_CONNECTIONS true
+09:34:23.047 rows in app_broken_093259 (written after the DELETE): 98, ids 3031..3128, 09:32:40..09:33:00
+09:34:24.372 $ psql -d app_broken_093259 -c 'COPY notes TO STDOUT' | psql -d app -c 'COPY notes FROM STDIN'
+09:34:25.747 app now: 3228 rows, max id 4525
+--- which ids are missing for good (written between the last dump and the DELETE):
+missing ids: 2721..3030 = 310 rows
+rows with id <= 3030 now: 2720

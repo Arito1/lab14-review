@@ -1,0 +1,28 @@
+09:20:49.899 HTTP 200 Narxoz Shop zone=c db=ok rows=131 db_host=db-primary checked 09:20:50.106
+09:20:50.894 HTTP 200 Narxoz Shop zone=a db=ok rows=135 db_host=db-primary checked 09:20:51.020
+09:20:51.780 HTTP 200 Narxoz Shop zone=b db=ok rows=140 db_host=db-primary checked 09:20:51.912
+09:20:52.734 HTTP 200 Narxoz Shop zone=c db=ok rows=144 db_host=db-primary checked 09:20:52.866
+09:20:53.606 HTTP 200 Narxoz Shop zone=a db=ok rows=149 db_host=db-primary checked 09:20:53.754
+09:20:54.500 HTTP 200 Narxoz Shop zone=b db=ok rows=153 db_host=db-primary checked 09:20:54.598
+09:20:55.333 HTTP 200 Narxoz Shop zone=c db=ok rows=157 db_host=db-primary checked 09:20:55.483
+09:20:56.235 HTTP 200 Narxoz Shop zone=a db=ok rows=161 db_host=db-primary checked 09:20:56.350
+09:20:57.052 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:20:57.192
+09:20:59.397 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:20:59.554
+09:21:01.776 HTTP 200 Narxoz Shop zone=a db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:21:01.919
+09:21:04.164 HTTP 200 Narxoz Shop zone=b db=DOWN db_host=db-primary err='timeout 1.5s' checked 09:21:04.307
+09:21:06.506 HTTP 200 Narxoz Shop zone=c db=DOWN db_host=db-replica err='timeout 1.5s' checked 09:21:06.610
+09:21:08.786 HTTP 200 Narxoz Shop zone=c db=ok rows=169 db_host=db-replica checked 09:21:08.894
+09:21:09.657 HTTP 200 Narxoz Shop zone=a db=ok rows=174 db_host=db-replica checked 09:21:09.819
+09:21:10.636 HTTP 200 Narxoz Shop zone=b db=ok rows=178 db_host=db-replica checked 09:21:10.754
+09:21:11.474 HTTP 200 Narxoz Shop zone=c db=ok rows=182 db_host=db-replica checked 09:21:11.608
+09:21:12.290 HTTP 200 Narxoz Shop zone=a db=ok rows=186 db_host=db-replica checked 09:21:12.394
+09:21:13.063 HTTP 200 Narxoz Shop zone=b db=ok rows=190 db_host=db-replica checked 09:21:13.169
+09:21:13.892 HTTP 200 Narxoz Shop zone=c db=ok rows=194 db_host=db-replica checked 09:21:14.009
+09:21:14.705 HTTP 200 Narxoz Shop zone=a db=ok rows=198 db_host=db-replica checked 09:21:14.813
+09:21:15.510 HTTP 200 Narxoz Shop zone=b db=ok rows=201 db_host=db-replica checked 09:21:15.594
+09:21:16.301 HTTP 200 Narxoz Shop zone=c db=ok rows=205 db_host=db-replica checked 09:21:16.405
+09:21:17.125 HTTP 200 Narxoz Shop zone=a db=ok rows=209 db_host=db-replica checked 09:21:17.222
+09:21:17.916 HTTP 200 Narxoz Shop zone=b db=ok rows=213 db_host=db-replica checked 09:21:18.019
+09:21:18.708 HTTP 200 Narxoz Shop zone=c db=ok rows=217 db_host=db-replica checked 09:21:18.811
+09:21:19.518 HTTP 200 Narxoz Shop zone=a db=ok rows=221 db_host=db-replica checked 09:21:19.640
+---- watch.sh summary: requests=27 ok=22 http_fail=0 db_down=5 first_bad=09:20:57.052 last_bad=09:21:06.506

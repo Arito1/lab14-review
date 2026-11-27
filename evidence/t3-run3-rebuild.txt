@@ -1,0 +1,15 @@
+09:40:35 $ docker compose rm -sf db-primary && docker volume rm lab14ha_primary-data && docker compose up -d db-primary
+ Container lab14ha-db-primary-1 Removed 
+lab14ha_primary-data
+ Container lab14ha-db-primary-1 Started 
+db-primary: empty data dir, db-replica is the primary -> becoming its replica
+db-primary: base backup done, starting as a hot standby of db-replica
+2026-11-27 09:40:50.461 UTC [1] LOG:  database system is ready to accept read-only connections
+$ docker compose exec db-replica psql -U postgres -c "select application_name, client_addr, state, sync_state from pg_stat_replication"
+ application_name |   state   | sync_state 
+------------------+-----------+------------
+ walreceiver      | streaming | async
+(1 row)
+
+$ docker compose exec db-primary psql -U postgres -Atc 'select pg_is_in_recovery()'
+t

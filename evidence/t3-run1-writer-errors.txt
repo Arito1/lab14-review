@@ -1,0 +1,17 @@
+09:17:53.297 writer started, password re-read on every reconnect
+09:17:53.330 write FAILED: connection failed: connection to server at "172.20.0.5", port 5432 failed: Connection refused
+09:17:54.345 write FAILED: connection failed: connection to server at "172.20.0.5", port 5432 failed: Connection refused
+09:17:55.364 write FAILED: connection failed: connection to server at "172.20.0.5", port 5432 failed: Connection refused
+09:17:56.383 write FAILED: connection failed: connection to server at "172.20.0.5", port 5432 failed: Connection refused
+09:17:57.399 write FAILED: connection failed: connection to server at "172.20.0.5", port 5432 failed: Connection refused
+09:17:58.439 connected to db-primary
+09:18:38.545 write FAILED: consuming input failed: server closed the connection unexpectedly
+09:18:43.582 write FAILED: [Errno -5] No address associated with hostname
+09:18:48.496 write FAILED: [Errno -2] Name or service not known
+09:18:53.514 write FAILED: [Errno -5] No address associated with hostname
+09:18:58.437 write FAILED: [Errno -2] Name or service not known
+09:18:59.463 connected to db-replica
+09:18:36.070 wrote id=181
+09:18:36.277 wrote id=182
+09:18:36.486 wrote id=183
+09:19:00.936 wrote id=216

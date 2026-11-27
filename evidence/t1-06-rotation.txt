@@ -1,0 +1,4 @@
+09:12:05.426 $ docker compose exec -T db-primary psql -U postgres -c "ALTER ROLE app PASSWORD '<new>'"
+ALTER ROLE
+09:12:06.502 $ printf '%s\n' <new> > secrets/app_db_password.txt   # same file, same inode
+09:12:06.676 rotation done (no container restarted)

@@ -1,0 +1,3 @@
+rows before: 3466, max id: 4763
+DELETE 3466
+DELETE committed at 09:36:28.940 UTC
